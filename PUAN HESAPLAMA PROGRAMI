@@ -1,0 +1,70 @@
+#include <stdio.h>
+#include <math.h>
+
+int main() {
+    
+    int n,quiznotu,vizenotu,finalnotu,i;
+    float quizkatkı,vizekatkı,finalkatkı;
+    char karakter[2];
+    
+    
+    printf("Kaç tane ders notu girilecek?:");
+    scanf("%d",&n);
+    
+    float dersnotu=0;
+    for(i=1;i<=n;i++){
+        dersnotu=0;
+        printf("%d.dersin quiz notu(eğer ödev ve lab puanı varsa onu da quiz puanıyla ekle ve ortlamasını al katkısına göre):",i);
+        scanf("%d",&quiznotu);
+        
+        printf("%d.dersin vize notu:",i);
+        scanf("%d",&vizenotu);
+        
+        printf("%d.dersin final notu:",i);
+        scanf("%d",&finalnotu);
+        
+        printf("%d.dersin quiz notu katkısı kaçtır?:",i);
+        scanf("%f",&quizkatkı);
+        
+        printf("%d.dersin vize notu katkısı kaçtır?:",i);
+        scanf("%f",&vizekatkı);
+        
+        printf("%d.dersin final notu katkısı kaçtır?:",i);
+        scanf("%f",&finalkatkı);
+        
+        quiznotu=quiznotu*(quizkatkı/100.0);
+        vizenotu=vizenotu*(vizekatkı/100.0);
+        finalnotu=finalnotu*(finalkatkı/100.0);
+        dersnotu=dersnotu+quiznotu+vizenotu+finalnotu;
+        printf("%d.dersin dönem notu:%2.lf\n",i,dersnotu);
+        
+        if(dersnotu>=90){
+        printf("%d.dersten alınan harf:'AA'\n",i);
+    }
+    else if(85<=dersnotu && dersnotu<90){
+        printf("%d.dersten alınan harf:'BA'\n",i);
+    }
+    else if(75<=dersnotu && dersnotu<85){
+        printf("%d.dersten alınan harf:'BB'\n",i);
+    }
+    else if(dersnotu>=65 && dersnotu<75){
+        printf("%d.dersten alınan harf:'BC'\n",i);
+    }
+    else if(dersnotu>=55 && dersnotu<65){
+        printf("%d.dersten alınan harf:'CC'\n",i);
+    }
+    else if(dersnotu>=45 && dersnotu<55){
+        printf("%d.dersten alinan harf:'DC'\n",i);
+    }
+    else if(dersnotu>=40 && dersnotu<45){
+        printf("%d.dersten alinan harf:'DD'\n",i);
+    }
+    else{
+        printf("%d.dersten alinan harf:'FF'\n",i);
+    }
+    }
+    
+    
+    
+    return 0;
+}
